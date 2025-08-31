@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<select id="mobilebrands">
+    <option value="apple">Apple</option>
+    <option value="oneplus">oneplus</option>
+    <option value="samsung">Samsung</option>
+</select>
+
+
+<select id="models">
+    <option value="">selected</option>
+</select>
+
+<button onclick="btn()">search</button>
+
+
+<h3 id="content"></h3>
+
+<script>
+const mobilebrands = document.getElementById("mobilebrands")
+const models = document.getElementById("models")
+const content = document.getElementById("content")
+
+
+
+const modelsByBrand = {
+      "apple": ["iPhone 13", "iPhone 14", "iPhone 15 Pro"],
+      "samsung": ["Galaxy S21", "Galaxy S22"],
+      "oneplus": ["OnePlus 9", "OnePlus 10", "OnePlus 11"]
+    };
+
+
+mobilebrands.addEventListener("click", function(){
+  let  brands = this.value
+
+  if(brands && modelsByBrand[brands]){
+
+models.innerHTML =  `<option value="">select</option>`
+
+modelsByBrand[brands].forEach(data => {
+   let options = document.createElement("option");
+   options.value = data;
+   options.textContent = data;
+  models.appendChild(options)
+});
+  }
+})
+
+function btn() {
+content.innerHTML = `The brand is = ${mobilebrands.value} <br/> Model is = ${models.value}`;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+// array ek data structure h js me jo multiple values store krta h single variable me 
+// array k methods jo hain wo aray per work krty hain jis se hum easily work kr skty hain add remove filter sort etch
+
+
+// let data = ["apple", "banana", "mango"];
+// push jo h array k end me value add krta h 
+// console.log(data);
+
+// let pushmethod = data.push("mango")
+
+// let popdata = data.pop("mango")
+// let popdata1 = data.unshift("mango")
+
+// console.log(data);
+
+// data.forEach((ashar) => console.log(ashar))
+
+
+
+
+
+
+
+
+
+
+
+</script>
+
+</body>
+</html>
